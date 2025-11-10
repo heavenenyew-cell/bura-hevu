@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Text Effect Animation</title>
+</head>
+<style>
+    body{
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background-color: salmon;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+</style>
+<body>
+    <div class="container">
+        <h1>i am a youtuber</h1>
+    </div>
+    <script>
+        const containerEle = document.querySelector(".container");
+
+        const careet = ["youtuber", "webdeveloper", "freelancer", "instructor"];
+
+        let careerindex = 0;
+
+        let characterindex = 0;
+        updatetext();
+        function updatetext() {
+             characterindex++;
+            containerEle.innerHTML = `<h1> i am ${careet[careerindex].slice(0,1) === "I" ? "am" : "a"} ${careet[careerindex].slice(0,characterindex)}</h1>`;
+           
+            if (characterindex === careet [careerindex].length) {
+                careerindex++;
+                characterindex = 0;
+            }
+            if (careerindex === careet.length) {
+                careerindex = 0;
+            }
+            setTimeout(updatetext, 400);
+        }
+        
+    </script>
+</body>
+</html>
